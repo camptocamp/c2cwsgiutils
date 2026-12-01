@@ -593,14 +593,14 @@ files = [
 
 [[package]]
 name = "prospector"
-version = "1.20.0"
+version = "1.20.1"
 description = "Prospector is a tool to analyse Python code by aggregating the result of other tools."
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "prospector-1.20.0-py3-none-any.whl", hash = "sha256:a0b4fac07f2c5c29b265f3194ccea40508f293437f035b11e9979504ba9db158"},
-    {file = "prospector-1.20.0.tar.gz", hash = "sha256:c5afea89d859a0a1d6fcecb31128775eb563bfd73c18e9c76477d520a849c747"},
+    {file = "prospector-1.20.1-py3-none-any.whl", hash = "sha256:1dc9c8eeab1f70aa4ff4e7747d31376226303495c2cc27727d5cdfb950c0cca9"},
+    {file = "prospector-1.20.1.tar.gz", hash = "sha256:7b6af1e6715962483adc0e4887a0a08ae23dd40727eb0f4fad4214dee804e0ff"},
 ]
 
 [package.dependencies]
@@ -613,7 +613,7 @@ pep8-naming = ">=0.3.3,<=0.10.0"
 pycodestyle = ">=2.9.0"
 pydocstyle = ">=2.0.0"
 pyflakes = ">=2.2.0"
-pylint = ">=4.0"
+pylint = ">=4.0.9"
 pylint-celery = "0.3"
 pylint-django = ">=2.6.1"
 PyYAML = "*"
@@ -1129,4 +1129,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<4.0"
-content-hash = "f65f9069da5db51238a8b0b996a36a4fed0899b58265061fe3d1cfa9e7786bfb"
+content-hash = "afc135688181a6e0c1a484ea4ec66f7eb3bbfb8f87b73e677e0c6508ae73d368"

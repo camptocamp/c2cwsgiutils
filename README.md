@@ -428,6 +428,8 @@ We can customize it with the following environment variables:
 - `C2C_PROMETHEUS_PREFIX`: to customize the prefix, default is `c2cwsggiutils-`.
 - `C2C_PROMETHEUS_PACKAGES` the packages that will be present in the version information, default is `c2cwsgiutils,pyramid,gunicorn,sqlalchemy`.
 - `C2C_PROMETHEUS_APPLICATION_PACKAGE` the packages that will be present in the version information as application.
+- `C2C_PROMETHEUS_DB_STATEMENT_MAX_LENGTH` the maximum length of the `what` label of the database stats,
+  the longer statements are ignored, default is `256`, `0` means no limit.
 
 And you should add in your `gunicorn.conf.py`:
 

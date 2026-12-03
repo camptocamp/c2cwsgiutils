@@ -1,0 +1,5 @@
+version: 1
+
+misconfigurations:
+  # The images are built for the CI and for the developers, they are run as root on purpose.
+  - id: DS-0002

@@ -27,6 +27,9 @@ jobs:
           fetch-depth: 0
 
       - run: echo "${HOME}/.local/bin" >> ${GITHUB_PATH}
+      # The pip version provided by ubuntu-22.04 has a resolver bug (AssertionError
+      # in get_topological_weights) with the c2cciutils dependency graph.
+      - run: python3 -m pip install --user --upgrade pip
       - run: python3 -m pip install --user --requirement=ci/requirements.txt
 
       - uses: actions/cache@v3
@@ -108,6 +111,9 @@ jobs:
 
       # Provides the pip, python3 and poetry that tag-publish calls to build the wheel.
       - run: echo "${HOME}/.local/bin" >> ${GITHUB_PATH}
+      # The pip version provided by ubuntu-22.04 has a resolver bug (AssertionError
+      # in get_topological_weights) with the c2cciutils dependency graph.
+      - run: python3 -m pip install --user --upgrade pip
       - run: python3 -m pip install --user '--only-binary=:all:' --requirement=ci/requirements.txt
 
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0

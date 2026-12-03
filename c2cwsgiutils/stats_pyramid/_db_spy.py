@@ -1,6 +1,7 @@
 # Copyright (c) 2026, Camptocamp SA
 
 import logging
+import os
 import re
 import time
 from collections.abc import Callable
@@ -69,12 +70,19 @@ def _simplify_sql(sql: str) -> str:
     return re.sub(r"%\(\w+\)\w", "?", sql)
 
 
+def _get_statement_max_length() -> int:
+    """Get the maximum length of the `what` label; statements longer than that are not observed."""
+    return int(os.environ.get("C2C_PROMETHEUS_DB_STATEMENT_MAX_LENGTH", "256"))
+
+
 def _create_sqlalchemy_timer_cb(what: str, engine_name: str | None = None) -> Callable[..., Any]:
     start = time.perf_counter()
+    max_length = _get_statement_max_length()
 
     def after(*_args: Any, **_kwargs: Any) -> None:
         elapsed_time = time.perf_counter() - start
-        _PROMETHEUS_DB_SUMMARY.labels(what=what, engine=engine_name).observe(elapsed_time)
+        if max_length <= 0 or len(what) <= max_length:
+            _PROMETHEUS_DB_SUMMARY.labels(what=what, engine=engine_name).observe(elapsed_time)
         engine_suffix = f", on {engine_name}" if engine_name else ""
         _LOG.debug("Execute statement '%s' in %.3f%ss.", what, elapsed_time, engine_suffix)
 

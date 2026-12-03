@@ -17,11 +17,6 @@
     managerFilePatterns: ['/\\.html?$/', '/\\.html?.mako$/'],
   },
   packageRules: [
-    /** Ignore .github/workflows/rebuild-*.yaml */
-    {
-      matchFileNames: ['.github/workflows/rebuild.yaml'],
-      enabled: false,
-    },
     /** Keep setuptools below 81.0.0 */
     {
       enabled: false,

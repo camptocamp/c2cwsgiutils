@@ -1,0 +1,6 @@
+# Ignore the pre-existing findings of the Trivy pull request scan
+# (`Audit (Snyk/dpkg/Renovate/Trivy) - trivy-pull-request`).
+misconfigurations:
+  - id: DS-0002
+    reason: Running as root is the design of the images used as base for the GeoMapFish
+      applications, changing it would be a breaking change for all the applications.

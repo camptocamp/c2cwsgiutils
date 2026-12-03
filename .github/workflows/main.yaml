@@ -21,6 +21,10 @@ jobs:
       - run: pip freeze --all
         # Remove Python packages with wrong version
       - run: sudo apt-get remove python3-debian python3-distro-info
+      # The platformdirs 4.x of the runner image declares a pytest11 entry point;
+      # the CI requirements install platformdirs 3.x (poetry dependency) in the user
+      # site, which shadows the module and breaks pytest (acceptance-out).
+      - run: sudo python3 -m pip uninstall --yes platformdirs
       - run: docker system prune --all --force
       - uses: actions/checkout@v4
         with:

@@ -37,7 +37,7 @@ sentry = "c2cwsgiutils.sentry:filter_factory"
 python = ">=3.11,<4.0"
 requests = { version = "2.34.2" }
 pyyaml = { version = "6.0.3" }
-setuptools = "80.9.0"
+setuptools = { version = "80.9.0", optional = true }
 alembic = { version = "1.19.1", optional = true }
 boltons = { version = "26.1.0", optional = true }
 cornice = { version = "6.1.0", optional = true }
@@ -81,6 +81,7 @@ standard = [
   "gunicorn",
   "psycopg2",
   "pyramid",
+  "setuptools",
   "pyramid-tm",
   "SQLAlchemy",
   "SQLAlchemy-Utils",
@@ -103,6 +104,7 @@ webserver = [
   "gunicorn",
   "psycopg2",
   "pyramid",
+  "setuptools",
   "pyramid-tm",
   "SQLAlchemy",
   "SQLAlchemy-Utils",
@@ -116,6 +118,7 @@ waitress = [
   "cornice",
   "psycopg2",
   "pyramid",
+  "setuptools",
   "pyramid-tm",
   "SQLAlchemy",
   "SQLAlchemy-Utils",
@@ -143,6 +146,7 @@ all = [
   "gunicorn",
   "psycopg2",
   "pyramid",
+  "setuptools",
   "pyramid-tm",
   "SQLAlchemy",
   "SQLAlchemy-Utils",
@@ -229,7 +233,7 @@ include = [
 "c2cwsgiutils/acceptance/package-lock.json",
 ]
 requires-python = ">=3.11"
-dependencies = ["requests", "pyyaml", "ujson", "cee_syslog_handler", "prometheus-client", "setuptools<81.0.0"]
+dependencies = ["requests", "pyyaml", "ujson", "cee_syslog_handler", "prometheus-client"]
 
 [project.urls]
 repository = "https://github.com/camptocamp/c2cwsgiutils"
@@ -243,12 +247,12 @@ c2cwsgiutils-test-print = "c2cwsgiutils.scripts.test_print:main"
 c2cwsgiutils-check-es = "c2cwsgiutils.scripts.check_es:main"
 
 [project.optional-dependencies]
-standard = ["alembic", "cornice", "redis", "gunicorn", "psycopg2", "pyramid", "pyramid-tm", "sentry-sdk", "SQLAlchemy<3.0.0,>=1.4.0", "SQLAlchemy-Utils", "zope.interface", "zope.sqlalchemy", "pyjwt", "requests-oauthlib", "waitress", "pyramid_mako", "Paste"]
+standard = ["alembic", "cornice", "redis", "gunicorn", "psycopg2", "pyramid", "setuptools<81.0.0", "pyramid-tm", "sentry-sdk", "SQLAlchemy<3.0.0,>=1.4.0", "SQLAlchemy-Utils", "zope.interface", "zope.sqlalchemy", "pyjwt", "requests-oauthlib", "waitress", "pyramid_mako", "Paste"]
 alembic = ["alembic"]
-all = ["alembic", "boltons", "cornice", "redis", "gunicorn", "lxml", "objgraph", "psycopg2", "pyramid", "pyramid-tm", "sentry-sdk", "SQLAlchemy<3.0.0,>=1.4.0", "SQLAlchemy-Utils", "zope.interface", "zope.sqlalchemy", "pyjwt", "requests-oauthlib", "waitress", "pyramid_mako", "psutil", "Paste", "coverage"]
+all = ["alembic", "boltons", "cornice", "redis", "gunicorn", "lxml", "objgraph", "psycopg2", "pyramid", "setuptools<81.0.0", "pyramid-tm", "sentry-sdk", "SQLAlchemy<3.0.0,>=1.4.0", "SQLAlchemy-Utils", "zope.interface", "zope.sqlalchemy", "pyjwt", "requests-oauthlib", "waitress", "pyramid_mako", "psutil", "Paste", "coverage"]
 tests = ["boltons", "lxml"]
-webserver = ["cornice", "gunicorn", "psycopg2", "pyramid", "pyramid-tm", "SQLAlchemy<3.0.0,>=1.4.0", "SQLAlchemy-Utils", "zope.interface", "zope.sqlalchemy", "pyramid_mako"]
-waitress = ["cornice", "psycopg2", "pyramid", "pyramid-tm", "SQLAlchemy<3.0.0,>=1.4.0", "SQLAlchemy-Utils", "zope.interface", "zope.sqlalchemy", "waitress", "pyramid_mako", "Paste"]
+webserver = ["cornice", "gunicorn", "psycopg2", "pyramid", "setuptools<81.0.0", "pyramid-tm", "SQLAlchemy<3.0.0,>=1.4.0", "SQLAlchemy-Utils", "zope.interface", "zope.sqlalchemy", "pyramid_mako"]
+waitress = ["cornice", "psycopg2", "pyramid", "setuptools<81.0.0", "pyramid-tm", "SQLAlchemy<3.0.0,>=1.4.0", "SQLAlchemy-Utils", "zope.interface", "zope.sqlalchemy", "waitress", "pyramid_mako", "Paste"]
 broadcast = ["redis"]
 debug = ["objgraph", "psutil", "coverage"]
 sentry = ["sentry-sdk"]

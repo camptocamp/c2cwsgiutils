@@ -3,11 +3,10 @@
 
 import json
 import logging
-import os
 import re
-import subprocess  # nosec
 import sys
 import warnings
+from importlib.metadata import Distribution, distributions
 from pathlib import Path
 from typing import cast
 
@@ -33,17 +32,30 @@ def _get_package_version(comp: str) -> tuple[str | None, str | None]:
 
 def _get_packages_version() -> dict[str, str]:
     result = {}
-    with open(os.devnull, "w", encoding="utf-8") as devnull:  # noqa: PTH123
-        for comp in (
-            subprocess.check_output(["python3", "-m", "pip", "freeze"], stderr=devnull)  # noqa: S607, S603, RUF100
-            .decode()
-            .strip()
-            .split("\n")
-        ):
-            name, version = _get_package_version(comp)
-            if name is not None and version is not None:
-                result[name] = version
-    return result
+    for dist in distributions():
+        try:
+            name = dist.metadata["Name"]
+        except KeyError:
+            # Some distributions (e.g. legacy or system packages) lack standard metadata.
+            continue
+        version = dist.version
+        if version is None:
+            continue
+        if _is_editable(dist):
+            # `pip freeze` reports editable installs without version control as `===latest`;
+            # reproduce that behavior regardless of the installer (pip, uv, poetry, ...).
+            version = "latest"
+        result[name] = version
+    return dict(sorted(result.items(), key=lambda item: item[0].lower()))
+
+
+def _is_editable(dist: Distribution) -> bool:
+    """Detect an editable install via ``direct_url.json``, without relying on the installer."""
+    direct_url = dist.read_text("direct_url.json")
+    if direct_url is None:
+        return False
+    data = json.loads(direct_url)
+    return bool(data.get("dir_info", {}).get("editable"))
 
 
 def deprecated() -> None:

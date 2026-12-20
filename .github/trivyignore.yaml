@@ -1,0 +1,16 @@
+# Ignore the Trivy findings that are accepted for this repository, see:
+# https://trivy.dev/latest/docs/configuration/filtering/#trivyignoreyaml
+misconfigurations:
+  # Changing the runtime user of the published image is a breaking change, it is done on the newer
+  # branches, the 5.0 image keeps running as root.
+  - id: DS-0002
+    statement: The 5.0 branch image is designed to run as root, the non-root runtime comes in the newer versions
+    paths:
+      - Dockerfile
+  # The acceptance test images are used only in the CI, they are not published and not exposed to
+  # untrusted input.
+  - id: DS-0002
+    statement: Internal test images of the CI, not published, running as root is accepted
+    paths:
+      - acceptance_tests/tests/Dockerfile
+      - acceptance_tests/tests/redis/Dockerfile

@@ -175,7 +175,7 @@ types-ujson = "5.10.0.20250822"
 types-python-dateutil = "2.9.0.20260807"
 typing_extensions = "4.16.0"
 ruff = "0.16.2"
-pylint = "4.0.7"
+pylint = "4.0.9"
 
 [tool.poetry-dynamic-versioning]
 enable = true

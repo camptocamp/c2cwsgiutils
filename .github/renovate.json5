@@ -29,4 +29,5 @@
       allowedVersions: '<81.0.0',
     },
   ],
+  baseBranchPatterns: ['master', '6.2'],
 }

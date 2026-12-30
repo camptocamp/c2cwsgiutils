@@ -102,7 +102,7 @@ camptocamp/c2cwsgiutils:latest:
   ubuntu_26_04/libsemanage2: 3.9-1build1
   ubuntu_26_04/libsepol2: 3.9-2
   ubuntu_26_04/libsmartcols1: 2.41.3-3ubuntu2.4
-  ubuntu_26_04/libsqlite3-0: 3.46.1-9ubuntu0.5
+  ubuntu_26_04/libsqlite3-0: 3.46.1-9ubuntu0.7
   ubuntu_26_04/libss2: 1.47.2-3ubuntu4
   ubuntu_26_04/libssh2-1t64: 1.11.1-1ubuntu0.26.04.4
   ubuntu_26_04/libssl3t64: 3.5.5-1ubuntu3.8

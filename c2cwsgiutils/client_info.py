@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Camptocamp SA
+# Copyright (c) 2026-2027, Camptocamp SA
 
 import logging
 import os
@@ -79,7 +79,10 @@ def _handle_forwarded(environ: dict[str, str]) -> None:
     if ignored_parts:
         _LOG.warning("Some parts of the Forwarded header are ignored: %s", ";".join(ignored_parts))
     parts = [part for part in parts if "=" in part]
-    fields = dict(tuple(f.split("=", maxsplit=1)) for f in parts)
+    fields: dict[str, str] = {}
+    for part in parts:
+        key, _, value = part.partition("=")
+        fields[key] = value
     if "by" in fields:
         environ["SERVER_NAME"] = fields["by"]
     if "for" in fields:

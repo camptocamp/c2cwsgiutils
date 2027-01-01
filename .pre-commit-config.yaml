@@ -24,11 +24,11 @@ repos:
       - id: copyright
       - id: uv-lock
         additional_dependencies:
-          - uv==0.13.4 # pypi
+          - uv==0.14.0 # pypi
         files: ^\.github/publish/pyproject\.toml$
       - id: poetry2-lock
         additional_dependencies:
-          - poetry==2.4.1 # pypi
+          - poetry==2.5.3 # pypi
       - id: canonicalize
       - id: prospector-to-ruff
         additional_dependencies:
@@ -42,7 +42,7 @@ repos:
       - id: codespell
         exclude: ^(.*/)?(package-lock\.json|poetry\.lock)$
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
   - repo: https://github.com/jumanjihouse/pre-commit-hooks
@@ -50,7 +50,7 @@ repos:
     hooks:
       - id: git-check
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.38.0
+    rev: 0.40.0
     hooks:
       - id: check-github-actions
       - id: check-github-workflows
@@ -67,13 +67,13 @@ repos:
     hooks:
       - id: ripsecrets
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.2
+    rev: v0.17.8
     hooks:
       - id: ruff-format
         args:
           - --line-length=110
   - repo: https://github.com/prospector-dev/prospector
-    rev: v1.19.1
+    rev: v1.21.0
     hooks:
       - id: prospector
         args:
@@ -84,8 +84,8 @@ repos:
         additional_dependencies:
           - prospector-profile-duplicated==1.12.0 # pypi
           - prospector-profile-utils==1.27.0 # pypi
-          - pylint[spelling]==4.0.9 # pypi
-          - ruff==0.16.2 # pypi
+          - pylint[spelling]==4.2.1 # pypi
+          - ruff==0.17.8 # pypi
         exclude: |-
           (?x)(
             ^tests?/?
@@ -104,8 +104,8 @@ repos:
           - --profile=utils:pre-commit
         additional_dependencies:
           - prospector-profile-utils==1.27.0 # pypi
-          - ruff==0.16.2 # pypi
-          - pylint[spelling]==4.0.9 # pypi
+          - ruff==0.17.8 # pypi
+          - pylint[spelling]==4.2.1 # pypi
   - repo: https://github.com/sbrunner/jsonschema-validator
     rev: 1.0.0
     hooks:
@@ -117,10 +117,10 @@ repos:
             |\.github/ghci\.yaml
           )$
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.51.2
+    rev: 45.53.0
     hooks:
       - id: renovate-config-validator
   - repo: https://github.com/sbrunner/python-versions-hook
-    rev: 1.4.0
+    rev: 1.7.0
     hooks:
       - id: python-versions

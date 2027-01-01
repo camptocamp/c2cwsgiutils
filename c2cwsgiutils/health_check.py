@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Camptocamp SA
+# Copyright (c) 2026-2027, Camptocamp SA
 
 """
 Setup an health_check API.
@@ -365,7 +365,9 @@ class HealthCheck:
         def check(request: pyramid.request.Request) -> Any:
             the_url = _maybe_function(url, request)
             the_params = _maybe_function(params, request)
-            the_headers = copy.deepcopy(_maybe_function(headers, request) if headers is not None else {})
+            the_headers: dict[str, str] = copy.deepcopy(
+                _maybe_function(headers, request) if headers is not None else {}
+            )
             the_headers.update({"X-Request-ID": request.c2c_request_id})
 
             response = requests.get(the_url, timeout=timeout, params=the_params, headers=the_headers)
